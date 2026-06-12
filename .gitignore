@@ -8,6 +8,10 @@ target/
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+.claude
+.codegraph
+.reasonix
+reasonix.toml
 *.iws
 *.iml
 *.ipr
@@ -36,3 +40,4 @@ build/
 
 ### Mac OS ###
 .DS_Store
+/gateway-service/src/main/java/com/nancy/config/GatewayConfig.java
