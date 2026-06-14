@@ -1,5 +1,6 @@
 package com.nancy.util;
 
+import com.nancy.constant.CodeMsgConstant;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -12,18 +13,29 @@ public class Result<T> {
     private String msg;
     private T data;
 
-    //无参成功返回
-    public static <T> Result<T> success(){
-        return new Result<>("200","操作成功",null);
+    public Result(CodeMsgConstant codeMsgConstant, T t) {
+        this.code = codeMsgConstant.getCode();
+        this.msg = codeMsgConstant.getMsg();
+        this.data = t;
     }
+
+    //无参成功返回
+    public static <T> Result<T> success() {
+        return new Result<>(CodeMsgConstant.success, null);
+    }
+
     //成功带数据返回
-    public static <T> Result<T> success(T data){
-        return new Result<>("200","操作成功",data);
+    public static <T> Result<T> success(T data) {
+        return new Result<>(CodeMsgConstant.success, data);
     }
 
     //失败无参返回
-    public static <T> Result<T> fail(){
-        return new Result<>("500","操作失败",null);
+    public static <T> Result<T> fail() {
+        return new Result<>(CodeMsgConstant.fail, null);
     }
 
+    public static <T> Result<T> fail(String code, String message) {
+        return new Result<>(code,message,null);
+
+    }
 }

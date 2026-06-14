@@ -34,35 +34,66 @@ public class SpecificationServiceImpl implements ISpecificationService {
 
     @Override
     @Transactional
+    /**
+     * 保存规格信息（新增或修改）
+     * <p>
+     * 新增操作：
+     * 1. 将前端传入的DTO转换为POJO并插入规格表
+     * 2. 将规格选项列表逐条插入选项表，并关联规格表的自增主键ID
+     * <p>
+     * 修改操作：
+     * 1. 根据ID更新规格表信息
+     * 2. 先删除该规格下所有旧的规格选项
+     * 3. 再将前端传入的新规格选项列表逐条插入选项表
+     *
+     * @param tbSpecificationDto 规格信息DTO，包含规格基本信息及规格选项列表
+     */
     public void save(TbSpecificationDto tbSpecificationDto) {
-        //将前端传过来的dto转为pojo
+        // 将前端传入的规格DTO对象转换为规格POJO对象，便于持久层操作
         TbSpecification tbSpecification = new TbSpecification();
         BeanUtils.copyProperties(tbSpecificationDto, tbSpecification);
+
+        // 根据ID判断当前操作是新增还是修改（ID为空则为新增，否则为修改）
         if (tbSpecificationDto.getId() == null) {
-            //新增spec
+            // ==================== 新增操作 ====================
+            // 执行规格表插入，insertSelective会自动生成并回填自增主键ID到tbSpecification对象中
             tbSpecificationMapper.insertSelective(tbSpecification);
-            //新增option，将spec的自增id设置给每个option
+
+            // 判断规格选项列表是否为空，若不为空则逐条插入选项表
             if (tbSpecificationDto.getOptions() != null) {
+                // 遍历前端传入的规格选项DTO列表
                 for (TbSpecificationOptionDto optionDto : tbSpecificationDto.getOptions()) {
+                    // 将选项DTO转换为选项POJO
                     TbSpecificationOption option = new TbSpecificationOption();
                     BeanUtils.copyProperties(optionDto, option);
+                    // 将刚刚插入规格表后生成的自增主键ID，设置到选项对象中作为外键关联
                     option.setSpecId(tbSpecification.getId());
+                    // 执行选项表插入，完成规格与选项的级联保存
                     optionMapper.insert(option);
                 }
             }
         } else {
-            //修改spec
+            // ==================== 修改操作 ====================
+            // 根据ID更新规格表中的基本信息（如规格名称等）
             tbSpecificationMapper.updateByPrimaryKey(tbSpecification);
-            //先删除旧的option
+
+            // 1. 先删除该规格下所有旧的规格选项（采用全量更新策略：先删后插，简单且数据一致性高）
             TbSpecificationOptionExample example = new TbSpecificationOptionExample();
+            // 构建查询条件：spec_id等于当前规格的ID
             example.createCriteria().andSpecIdEqualTo(tbSpecificationDto.getId());
+            // 执行批量删除，清除该规格下所有关联的旧选项
             optionMapper.deleteByExample(example);
-            //再插入新的option
+
+            // 2. 再插入前端传入的最新规格选项列表
             if (tbSpecificationDto.getOptions() != null) {
+                // 遍历新的规格选项列表
                 for (TbSpecificationOptionDto optionDto : tbSpecificationDto.getOptions()) {
+                    // 将选项DTO转换为选项POJO
                     TbSpecificationOption option = new TbSpecificationOption();
                     BeanUtils.copyProperties(optionDto, option);
+                    // 设置外键关联（使用当前规格ID，确保选项与规格正确关联）
                     option.setSpecId(tbSpecificationDto.getId());
+                    // 执行选项表插入，重新建立该规格的选项数据
                     optionMapper.insert(option);
                 }
             }
@@ -107,7 +138,7 @@ public class SpecificationServiceImpl implements ISpecificationService {
         // 创建规格VO对象，用于封装返回给前端的数据
         TbSpecificationVo tbSpecificationVo = new TbSpecificationVo();
         // 将规格POJO的属性拷贝到VO对象中
-        BeanUtil.copyProperties(tbSpecification,tbSpecificationVo, false );
+        BeanUtil.copyProperties(tbSpecification, tbSpecificationVo, false);
 
         //查询关联的规格选项
         TbSpecificationOptionExample optionExample = new TbSpecificationOptionExample();
