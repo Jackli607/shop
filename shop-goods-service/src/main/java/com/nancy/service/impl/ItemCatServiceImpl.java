@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 @Service
@@ -68,16 +69,39 @@ public class ItemCatServiceImpl implements IItemCatService {
         List<TbItemCat> tbItemCats = tbItemCatMapper.selectByExample(null);
         //将pojo转为vo
         List<TbItemCatVo> tbItemCatVos = BeanUtil.copyToList(tbItemCats, TbItemCatVo.class);
-       /* //声明一个result数组，装一级父分类
+        //将所有数据对象用map装起来
+        HashMap<Long,TbItemCatVo> map = new HashMap<>();
+        for (TbItemCatVo tbItemCatVo : tbItemCatVos){
+            map.put(tbItemCatVo.getId(),tbItemCatVo);
+        }
+        //声明一个result数组，装一级父分类
         List<TbItemCatVo> result = new ArrayList<>();
         //遍历tbItemCats全部数据，找出一级父分类
+        for (TbItemCatVo tbItemCatVo : tbItemCatVos){
+            //初始化children数组，防止报空指针错误
+            tbItemCatVo.setChildren(new ArrayList<>());
+            //将parentId为0的父类元素添加到result集合中
+            if (tbItemCatVo.getParentId() == 0){
+                result.add(tbItemCatVo);
+            }else {
+                //直接通过拿到子元素的parentId找到父类，并将其加入到父类的children集合中
+                TbItemCatVo parent = map.get(tbItemCatVo.getParentId());
+                //判断父类元素是否真实存在，再进行添加
+                if (parent != null) {
+                    parent.getChildren().add(tbItemCatVo);
+                }
+            }
+        }
+        /*//声明一个result数组，装一级父分类
+        //        List<TbItemCatVo> result = new ArrayList<>();
+        //        //遍历tbItemCats全部数据，找出一级父分类
         for(TbItemCatVo tbItemCatVo : tbItemCatVos){
             //给每一个tbItemCatVo初始化children数组
             tbItemCatVo.setChildren(new ArrayList<>());
             //如果是一级父分类，parentId为0
             if (tbItemCatVo.getParentId() == 0){
                 result.add(tbItemCatVo);
-                System.out.println("result = " + result);
+                //System.out.println("result = " + result);
             }else {
                 //如果不是就再次遍历全部数据，寻找该分类的父分类，并将其装到父分类的children的集合中
                 for (TbItemCatVo tbItemCatVo1 : tbItemCatVos){
@@ -85,10 +109,10 @@ public class ItemCatServiceImpl implements IItemCatService {
                         tbItemCatVo.getChildren().add(tbItemCatVo1);
                     }
                 }
-                System.out.println("tbItemCatVo = " + tbItemCatVo.getChildren());
+                //System.out.println("tbItemCatVo = " + tbItemCatVo.getChildren());
             }
         }*/
-        return tbItemCatVos;
+        return result;
     }
 
     @Override
