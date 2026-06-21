@@ -9,6 +9,7 @@ import com.nancy.vo.TbBrandVo;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.apache.shiro.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,7 +22,7 @@ public class BrandController {
     @Autowired
     private IBrandService brandService;
 
-    @PostMapping("/save")
+    @PostMapping
     @Operation(summary = "新增或修改品牌")
     public Result save(@RequestBody TbBrandDto tbBrandDto){
         brandService.save(tbBrandDto);
@@ -52,6 +53,8 @@ public class BrandController {
     @GetMapping
     @Operation(summary = "查询所有品牌")
     public Result queryAll(){
+        Object principal = SecurityUtils.getSubject().getPrincipal();
+        System.out.println("principal = " + principal);
         List<TbBrandVo> tbBrandVos = brandService.queryAll();
         return Result.success(tbBrandVos);
     }

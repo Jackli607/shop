@@ -35,3 +35,19 @@ spring:
           uri: lb://shop-goods-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
           predicates:
             - Path=/brand/**,/spec/**,/template/**,/item/**,/itemcat/**
+        - id: sso-service
+          uri: lb://shop-sso-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/login/**
+        - id: business-service
+          uri: lb://business-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/seller/**
+        - id: platform-service
+          uri: lb://platform-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/platform/**
+        - id: oss-service
+          uri: lb://business-service
+          predicates:
+            - Path=/oss/**

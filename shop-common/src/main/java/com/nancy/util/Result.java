@@ -38,4 +38,8 @@ public class Result<T> {
         return new Result<>(code,message,null);
 
     }
+
+    public static <T> Result<T> fail(CodeMsgConstant codeMsgConstant) {
+        return new Result<>(codeMsgConstant,null);
+    }
 }

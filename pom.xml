@@ -12,6 +12,11 @@
         <module>shop-goods-service</module>
         <module>gateway-service</module>
         <module>shop-common</module>
+        <module>sso-service</module>
+        <module>platform-service</module>
+        <module>business-service</module>
+        <module>shop-api</module>
+        <module>shiro-authorization</module>
     </modules>
 
     <properties>
@@ -58,5 +63,17 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 
 </project>

@@ -81,7 +81,6 @@ public class TypeTemplateServiceImpl implements ITypeTemplateService {
         TbTypeTemplateVo tbTypeTemplateVo = new TbTypeTemplateVo();
         BeanUtil.copyProperties(tbTypeTemplate,tbTypeTemplateVo,false);
         return tbTypeTemplateVo;
-
     }
 
 

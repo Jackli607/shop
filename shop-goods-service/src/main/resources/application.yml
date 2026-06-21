@@ -21,3 +21,12 @@ mybatis:
 springdoc:
   swagger-ui:
     language: zh-CN
+
+upload: #阿里云OSS图片上传
+  oss:
+    endpoint: https://oss-cn-hangzhou.aliyuncs.com
+    accessKeyId: LTAI5t87qHZXhDaJfHK9uNhA
+    secretAccessKey: Z9DVLMkzCBJqwNfPZKconXXhkkhpdx
+    bucketName: javadatabase
+    region: cn-hangzhou
+    dirName: employee/myFile.
