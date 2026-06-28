@@ -7,7 +7,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 
 
-@FeignClient(value = "shop-goods-service", path = "/itemcat")  // 服务名，与 Nacos 注册名称一致
+@FeignClient(value = "shop-goods-service", contextId = "itemCatClient", path = "/itemcat")  // 服务名，与 Nacos 注册名称一致
 public interface ItemCatFeignClient {
 
     @GetMapping

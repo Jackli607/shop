@@ -1,7 +1,9 @@
 server:
-  port: 8083
+  port: 8084
 
 spring:
+  main:
+    allow-bean-definition-overriding: true
   cloud:
     nacos:
       discovery: # 注册中心

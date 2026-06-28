@@ -52,8 +52,29 @@ public class LoginFilter implements GlobalFilter {
             Claims claims = JwtUtil.parseJwt(jwtToken);
             String currentUserId = claims.getId();
             String subject = claims.getSubject();
+
+            // 构造用户信息 JSON（适配 JwtRealm 的 LoginInfo 格式）
+            JSONObject userJson = new JSONObject();
+            userJson.put("userId", currentUserId);
+            // 从 subject 中提取 username
+            try {
+                JSONObject subObj = JSONObject.parseObject(subject);
+                userJson.put("username", subObj.get("username"));
+                // 如果有 sellerId 等字段也放进去
+                if (subObj.containsKey("sellerId")) {
+                    userJson.put("role", "business");
+                } else if (subObj.containsKey("sourceType")) {
+                    userJson.put("role", "user");
+                } else {
+                    userJson.put("role", "platform");
+                }
+            } catch (Exception e) {
+                userJson.put("username", currentUserId);
+                userJson.put("role", "business");
+            }
+
             newRequest = request.mutate()
-                    .header("X-Request-UserId", currentUserId)
+                    .header("X-Reuqest-User", userJson.toJSONString())
                     .header("X-Request-Source", "gateway-service")
                     .build();
         } catch (Exception e) {

@@ -15,7 +15,8 @@
       "Bash(taskkill *)",
       "Bash(cmd *)",
       "Bash(python -c \"import sys,json; data=json.load\\(sys.stdin\\)['data']; print\\(f'共{len\\(data\\)}条记录'\\)\")",
-      "Bash(python3 -m json.tool)"
+      "Bash(python3 -m json.tool)",
+      "Bash(mvn compile *)"
     ]
   }
 }

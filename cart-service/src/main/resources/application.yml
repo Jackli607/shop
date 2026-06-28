@@ -1,0 +1,36 @@
+server:
+  port: 8086
+
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  application:
+    name: cart-service
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: redis
+      database: 2
+springdoc:
+  swagger-ui:
+    language: zh-CN
+
+upload:
+  oss:
+    endpoint: https://oss-cn-hangzhou.aliyuncs.com
+    accessKeyId: LTAI5t87qHZXhDaJfHK9uNhA
+    secretAccessKey: Z9DVLMkzCBJqwNfPZKconXXhkkhpdx
+    bucketName: javadatabase
+    region: cn-hangzhou
+    dirName: employee/myFile.
+
+logging:
+  level:
+    # 方式一：看 Spring Data Redis 的底层操作（推荐）
+    org.springframework.data.redis: DEBUG
+    # 方式二：如果你用的是 Lettuce 客户端，看更底层的协议日志
+    io.lettuce.core.protocol: DEBUG
+

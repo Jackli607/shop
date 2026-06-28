@@ -35,8 +35,7 @@ public class Result<T> {
     }
 
     public static <T> Result<T> fail(String code, String message) {
-        return new Result<>(code,message,null);
-
+        return new Result<>(code, message, (T) null);
     }
 
     public static <T> Result<T> fail(CodeMsgConstant codeMsgConstant) {

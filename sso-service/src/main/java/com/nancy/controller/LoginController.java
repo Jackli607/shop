@@ -6,6 +6,7 @@ import com.nancy.constant.CodeMsgConstant;
 import com.nancy.dto.LoginParamDto;
 import com.nancy.pojo.TbPlatform;
 import com.nancy.pojo.TbSeller;
+import com.nancy.pojo.TbUser;
 import com.nancy.util.JwtUtil;
 import com.nancy.util.Result;
 import org.apache.shiro.SecurityUtils;
@@ -92,4 +93,30 @@ public class LoginController {
         subject.logout();
         return Result.success(jwt);
     }
+
+    /**
+     * 普通用户登录接口
+     */
+    @PostMapping("/user")
+    public Result userLogin(@RequestBody LoginParamDto loginParamDto){
+        String username = loginParamDto.getUsername();
+        String password = loginParamDto.getPassword();
+        if (StrUtil.isBlank(username) || StrUtil.isBlank(password)){
+            return Result.fail(CodeMsgConstant.PARAMETER_BLANK);
+        }
+        UsernamePasswordToken usernamePasswordToken = new UsernamePasswordToken(username, password);
+        Subject subject = SecurityUtils.getSubject();
+        subject.login(usernamePasswordToken);
+        Object principal = subject.getPrincipal();
+        if (principal == null) {
+            return Result.fail(CodeMsgConstant.PARAMETER_BLANK);
+        }
+        TbUser tbUser = (TbUser) principal;
+        String jsonStr = JSONUtil.toJsonStr(tbUser);
+        String jwt = JwtUtil.createJwt(tbUser.getId().toString(), jsonStr, null);
+        subject.logout();
+        return Result.success(jwt);
+    }
+
+
 }

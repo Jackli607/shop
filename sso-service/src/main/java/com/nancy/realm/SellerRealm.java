@@ -3,8 +3,10 @@ package com.nancy.realm;
 import cn.hutool.json.JSONUtil;
 import com.nancy.feignclients.PlatformFeignClient;
 import com.nancy.feignclients.SellerFeignClient;
+import com.nancy.feignclients.UserFeignClient;
 import com.nancy.pojo.TbPlatform;
 import com.nancy.pojo.TbSeller;
+import com.nancy.pojo.TbUser;
 import com.nancy.util.Result;
 import org.apache.shiro.authc.*;
 import org.apache.shiro.authc.credential.HashedCredentialsMatcher;
@@ -31,6 +33,9 @@ public class SellerRealm extends AuthenticatingRealm {
 
     @Autowired
     private PlatformFeignClient platformFeignClient;
+
+    @Autowired
+    private UserFeignClient userFeignClient;
 
     /**
      * 初始化时配置凭证匹配器：MD5 + 7次迭代
@@ -89,7 +94,20 @@ public class SellerRealm extends AuthenticatingRealm {
             );
         }
 
-        // 3. 都没找到 → 抛异常，由 GlobalExceptionHandler 统一处理
+        // 3. 再尝试普通用户认证
+        TbUser user = getUserFromDatabase(username);
+        if (user != null) {
+            log.info("用户认证成功: username={}", user.getUsername());
+            String salt = user.getSalt();
+            return new SimpleAuthenticationInfo(
+                user,
+                user.getPassword(),
+                salt != null ? ByteSource.Util.bytes(salt) : ByteSource.Util.bytes(""),
+                getName()
+            );
+        }
+
+        // 4. 都没找到 → 抛异常，由 GlobalExceptionHandler 统一处理
         throw new UnknownAccountException("账号不存在: " + username);
     }
 
@@ -121,6 +139,22 @@ public class SellerRealm extends AuthenticatingRealm {
             }
         } catch (Exception e) {
             log.warn("查询平台用户失败 (platform-service 可能未启动): {}", e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * 从 user-service 查询普通用户信息
+     */
+    private TbUser getUserFromDatabase(String username) {
+        try {
+            Result result = userFeignClient.queryByUsername(username);
+            if (result != null && "200".equals(result.getCode()) && result.getData() != null) {
+                String jsonStr = JSONUtil.toJsonStr(result.getData());
+                return JSONUtil.toBean(jsonStr, TbUser.class);
+            }
+        } catch (Exception e) {
+            log.warn("查询用户信息失败 (user-service 可能未启动): {}", e.getMessage());
         }
         return null;
     }
