@@ -64,6 +64,7 @@ public class ShiroConfig {
         filterMap.put("/user/register", "anon");
         filterMap.put("/content/queryContentMap", "anon");
         filterMap.put("/pay/**", "anon");
+        filterMap.put("/order/createOrder", "jwt");
         filterMap.put("/seller/sellerRegister", "anon");
         // Feign 内部查询接口，无需认证
         filterMap.put("/item/**", "anon");

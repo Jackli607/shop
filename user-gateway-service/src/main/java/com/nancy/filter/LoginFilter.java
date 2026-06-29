@@ -71,7 +71,7 @@ public class LoginFilter implements GlobalFilter {
             }
 
             newRequest = request.mutate()
-                    .header("X-Reuqest-User", userJson.toJSONString())
+                    .header("X-Request-User", userJson.toJSONString())
                     .header("X-Request-Source", "gateway-service")
                     .build();
         } catch (Exception e) {

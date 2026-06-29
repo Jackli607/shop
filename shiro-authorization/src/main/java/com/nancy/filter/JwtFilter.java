@@ -20,11 +20,11 @@ public class JwtFilter extends BasicHttpAuthenticationFilter {
 
     private static final Logger log = LoggerFactory.getLogger(JwtFilter.class);
 
-    // 判断请求中是否带有 X-Reuqest-User 请求头
+    // 判断请求中是否带有 X-Request-User 请求头
     @Override
     protected boolean isLoginAttempt(ServletRequest request, ServletResponse response) {
         HttpServletRequest req = (HttpServletRequest) request;
-        String userJsonStr = req.getHeader("X-Reuqest-User");
+        String userJsonStr = req.getHeader("X-Request-User");
         return userJsonStr != null;
     }
 
@@ -32,13 +32,13 @@ public class JwtFilter extends BasicHttpAuthenticationFilter {
     @Override
     protected boolean executeLogin(ServletRequest request, ServletResponse response) throws Exception {
         HttpServletRequest req = (HttpServletRequest) request;
-        String userJsonStr = req.getHeader("X-Reuqest-User");
+        String userJsonStr = req.getHeader("X-Request-User");
         JwtToken jwtToken = new JwtToken(userJsonStr);
         getSubject(request, response).login(jwtToken);
         return true;
     }
 
-    // 当访问被拒绝时（未携带 X-Reuqest-User），返回未登录
+    // 当访问被拒绝时（未携带 X-Request-User），返回未登录
     @Override
     protected boolean onAccessDenied(ServletRequest request, ServletResponse response) throws Exception {
         HttpServletResponse httpResponse = (HttpServletResponse) response;

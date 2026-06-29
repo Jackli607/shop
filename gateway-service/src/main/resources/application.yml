@@ -46,8 +46,12 @@ spring:
         - id: platform-service
           uri: lb://platform-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
           predicates:
-            - Path=/platform/**
+            - Path=/platform/**,/role/**
         - id: oss-service
           uri: lb://business-service
           predicates:
             - Path=/oss/**
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/order/**,/pay/**

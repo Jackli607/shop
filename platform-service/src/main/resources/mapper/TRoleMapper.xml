@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nancy.mapper.TRoleMapper">
+    <resultMap id="BaseResultMap" type="com.nancy.pojo.TRole">
+        <id column="role_id" property="roleId"/>
+        <result column="role_name" property="roleName"/>
+    </resultMap>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+        select role_id, role_name from t_role where role_id = #{roleId}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select role_id, role_name from t_role
+    </select>
+
+    <insert id="insert" parameterType="com.nancy.pojo.TRole" useGeneratedKeys="true" keyProperty="roleId">
+        insert into t_role (role_name) values (#{roleName})
+    </insert>
+
+    <update id="updateByPrimaryKey" parameterType="com.nancy.pojo.TRole">
+        update t_role set role_name = #{roleName} where role_id = #{roleId}
+    </update>
+
+    <delete id="deleteByPrimaryKey">
+        delete from t_role where role_id = #{roleId}
+    </delete>
+
+    <insert id="insertRoleMenu">
+        insert into role_menu (role_id, menu_id) values
+        <foreach collection="menuIds" item="menuId" separator=",">
+            (#{roleId}, #{menuId})
+        </foreach>
+    </insert>
+
+    <delete id="deleteRoleMenuByRoleId">
+        delete from role_menu where role_id = #{roleId}
+    </delete>
+
+    <select id="selectMenuIdsByRoleId" resultType="java.lang.Integer">
+        select menu_id from role_menu where role_id = #{roleId}
+    </select>
+</mapper>

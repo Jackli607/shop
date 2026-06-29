@@ -26,7 +26,9 @@ public enum CodeMsgConstant {
     //未登录异常
     UNLOGIN_ERROR("70000","未登录"),
     //账号状态异常
-    ACCOUNT_LOCKED("80000","账号状态异常");
+    ACCOUNT_LOCKED("80000","账号状态异常"),
+    //购物车为空
+    CART_NO_GOODS("90000","购物车中没有商品");
 
     private String code;
     private String msg;

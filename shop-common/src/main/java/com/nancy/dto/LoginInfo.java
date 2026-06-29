@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * JWT 中的用户信息
- * 网关解析 JWT 后将此对象 JSON 字符串放入 X-Reuqest-User 请求头
+ * 网关解析 JWT 后将此对象 JSON 字符串放入 X-Request-User 请求头
  */
 public class LoginInfo {
 

@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * 自定义 JWT Realm
- * 只处理 JwtToken，从 X-Reuqest-User 中解析用户信息
+ * 只处理 JwtToken，从 X-Request-User 中解析用户信息
  */
 public class JwtRealm extends AuthorizingRealm {
 

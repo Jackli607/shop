@@ -11,7 +11,7 @@ import java.util.Enumeration;
 
 /**
  * Feign 请求拦截器
- * 将当前请求的请求头（如 X-Reuqest-User）传递到下游服务
+ * 将当前请求的请求头（如 X-Request-User）传递到下游服务
  */
 @Component
 public class FeignRequestInterceptor implements RequestInterceptor {

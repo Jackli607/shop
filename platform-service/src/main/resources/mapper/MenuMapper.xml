@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nancy.mapper.MenuMapper">
+    <resultMap id="BaseResultMap" type="com.nancy.pojo.Menu">
+        <id column="id" property="id"/>
+        <result column="text" property="text"/>
+        <result column="url" property="url"/>
+        <result column="icon" property="icon"/>
+        <result column="parentId" property="parentId"/>
+        <result column="button" property="button"/>
+        <result column="perms" property="perms"/>
+    </resultMap>
+    <select id="selectAll" resultMap="BaseResultMap">
+        select id, text, url, icon, parentId, button, perms from menu
+    </select>
+</mapper>
