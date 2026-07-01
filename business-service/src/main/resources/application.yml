@@ -25,8 +25,8 @@ springdoc:
 upload:
   oss:
     endpoint: https://oss-cn-hangzhou.aliyuncs.com
-    accessKeyId: LTAI5t87qHZXhDaJfHK9uNhA
-    secretAccessKey: Z9DVLMkzCBJqwNfPZKconXXhkkhpdx
-    bucketName: javadatabase
+    accessKeyId: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    secretAccessKey: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    bucketName: xxxxxxxxx
     region: cn-hangzhou
     dirName: employee/myFile.
